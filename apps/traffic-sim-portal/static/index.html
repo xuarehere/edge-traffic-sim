@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="app_title">EdgeTrafficSim — Edge Control &amp; Simulation Portal</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">🚦</div>
+      <div>
+        <div class="brand-title" data-i18n="brand_title">EdgeTrafficSim</div>
+        <div class="brand-subtitle" data-i18n="brand_subtitle">2x3 CAV · HeteroGNN-MARL</div>
+      </div>
+    </div>
+
+    <ul class="nav-menu">
+      <li class="nav-item">
+        <a class="nav-link active" data-tab="overview">
+          <span class="nav-icon">📊</span>
+          <span data-i18n="nav_overview">Platform Overview</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-tab="simulation">
+          <span class="nav-icon">🚦</span>
+          <span data-i18n="nav_simulation">Traffic Micro-Simulation</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <span id="sidebar-node-label">Node: 192.0.2.10</span>
+      <span class="chip-dot"></span>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 id="current-tab-title" class="page-title" data-i18n="topbar_title_overview">Platform Overview &amp; Status</h1>
+      </div>
+      <div class="topbar-right">
+        <span id="demo-mode-banner" class="demo-banner-pill" style="display:none;" data-i18n="demo_banner">🧪 Sandbox Demo Mode (Zero Docker Required)</span>
+        <div class="status-chip">
+          <span class="chip-dot"></span>
+          <span id="engine-status-text" data-i18n="status_chip_ready">Simulation Engine Ready</span>
+        </div>
+        <button type="button" id="lang-toggle-btn" class="topbar-btn">EN | 中文</button>
+        <button type="button" id="theme-toggle-btn" class="topbar-btn">☀️ Light</button>
+        <span id="user-display" class="user-display">Admin: admin</span>
+        <button type="button" id="logout-btn" class="logout-btn" data-i18n="logout_btn">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="content-area">
+      <!-- ================= 1. PLATFORM OVERVIEW ================= -->
+      <section id="tab-overview" class="tab-content active">
+        <div class="grid-4">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title" data-i18n="ov_card_engine">⚡ Simulation Engine</span>
+              <span class="chip-dot"></span>
+            </div>
+            <div id="stat-engine" class="stat-value">Sandbox Mode</div>
+            <div class="stat-desc" data-i18n="ov_engine_desc">2x3 Six-Junction Grid (nt1-nt6) · 121-Step Telemetry</div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title" data-i18n="ov_card_cpu">🖥️ Host CPU / Arch</span>
+            </div>
+            <div id="stat-cpu" class="stat-value">--</div>
+            <div id="stat-load" class="stat-desc">Load Avg: -- / -- / --</div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title" data-i18n="ov_card_ram">💾 Memory Usage (RAM)</span>
+            </div>
+            <div id="stat-mem" class="stat-value">-- %</div>
+            <div id="stat-mem-desc" class="stat-desc">-- GB / -- GB</div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title" data-i18n="ov_card_disk">💽 Disk Storage</span>
+            </div>
+            <div id="stat-disk" class="stat-value">-- %</div>
+            <div id="stat-disk-desc" class="stat-desc">-- GB available</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title" data-i18n="ov_suite_title">📦 EdgeTrafficSim Core Capabilities</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div class="suite-item">
+                <div class="suite-item-title" data-i18n="ov_suite_1_title">1. Skeleton Crew Dual-App Foundation</div>
+                <div class="suite-item-desc" data-i18n="ov_suite_1_desc">Shared auth, cross-platform host probe, layered config redaction, and read-only MCP bridge.</div>
+              </div>
+              <div class="suite-item">
+                <div class="suite-item-title" data-i18n="ov_suite_2_title">2. HeteroGNN-MARL Signal &amp; CAV Routing</div>
+                <div class="suite-item-desc" data-i18n="ov_suite_2_desc">Interactive 2x3 grid bottleneck injection (nt1-nt6), A/B policy evaluation, and H.264 playback.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title" data-i18n="ov_quick_title">🚀 Quick Launch Workspace</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <p style="font-size:13px; color:var(--text-sub);" data-i18n="ov_quick_desc">
+                Jump straight into the interactive Traffic Micro-Simulation Control workbench:
+              </p>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary quick-nav-btn" data-target="simulation" data-i18n="ov_quick_btn">
+                  🚦 Open Traffic Micro-Simulation
+                </button>
+              </div>
+              <div class="tip-box" data-i18n="ov_quick_tip">
+                Tip: Supports 4 one-click A/B presets, interactive nt1-nt6 bottleneck injection, 14 traffic profiles, and instant English / Chinese switching.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 2. TRAFFIC MICRO-SIMULATION CONTROL ================= -->
+      <section id="tab-simulation" class="tab-content">
+        <div class="grid-2">
+          <!-- Left Workbench -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title" data-i18n="sim_workbench_title">🧠 Autonomous RL Decision &amp; Scenario Workbench</span>
+              <span id="sim-status-badge" class="meta-chip" data-i18n="sim_status_ready">Ready</span>
+            </div>
+
+            <div style="margin-bottom:10px; display:flex; gap:6px; flex-wrap:wrap;">
+              <span class="meta-chip" data-i18n="sim_badge_routing">Routing: Spatio-Temporal Reroute</span>
+              <span class="meta-chip" data-i18n="sim_badge_signal">Signal: HeteroGNN-MARL</span>
+              <span class="meta-chip" data-i18n="sim_badge_loop">Loop: 2x3 Dynamic Grid</span>
+            </div>
+
+            <div id="sim-stepper" class="region-stepper">
+              <div id="sim-step-1" class="step-item done">
+                <span class="step-num">1</span>
+                <span data-i18n="sim_step_1">Policy &amp; Objective</span>
+              </div>
+              <span class="step-arrow">➔</span>
+              <div id="sim-step-2" class="step-item active">
+                <span class="step-num">2</span>
+                <span data-i18n="sim_step_2">Grid &amp; Bottleneck</span>
+              </div>
+              <span class="step-arrow">➔</span>
+              <div id="sim-step-3" class="step-item">
+                <span class="step-num">3</span>
+                <span data-i18n="sim_step_3">Closed-Loop A/B</span>
+              </div>
+            </div>
+
+            <!-- STEP 1 -->
+            <div class="step-section-card step-section-focus">
+              <div class="step-section-head">
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span class="step-badge">STEP 1</span>
+                  <span style="font-size:12.5px; font-weight:700;" data-i18n="sim_step1_heading">Autonomous Signal Policy &amp; RL Objective</span>
+                </div>
+              </div>
+
+              <div style="font-size:11px; color:var(--text-sub); margin-bottom:5px;" data-i18n="sim_preset_hint">
+                ⚡ One-Click A/B Experiment Presets (Compare RL vs Fixed-Time):
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:6px; margin-bottom:10px;">
+                <button type="button" class="preset-btn sim-preset-btn active" data-sim-preset="rl_optimal" data-i18n="sim_preset_rl_opt">🚀 RL Optimal Strategy</button>
+                <button type="button" class="preset-btn sim-preset-btn" data-sim-preset="fixed_baseline" data-i18n="sim_preset_fixed">🧱 Fixed-Time + Static</button>
+                <button type="button" class="preset-btn sim-preset-btn" data-sim-preset="incident_rl" data-i18n="sim_preset_inc_rl">🚨 nt2 Bottleneck · RL Reroute</button>
+                <button type="button" class="preset-btn sim-preset-btn" data-sim-preset="incident_fixed" data-i18n="sim_preset_inc_fix">🔥 nt2 Bottleneck · Static Jam</button>
+              </div>
+
+              <div style="margin-bottom:8px;">
+                <div style="font-size:11px; color:var(--text-sub); margin-bottom:4px;" data-i18n="sim_signal_label">🚦 Adaptive Signal Control Policy</div>
+                <div class="sim-seg-group" id="sim-signal-policy-group">
+                  <button type="button" class="sim-seg-btn active" data-signal-policy="rl_heterognn" data-i18n="sim_sig_rl">🧠 HeteroGNN-MARL</button>
+                  <button type="button" class="sim-seg-btn" data-signal-policy="max_pressure" data-i18n="sim_sig_mp">⚖️ Max-Pressure</button>
+                  <button type="button" class="sim-seg-btn" data-signal-policy="fixed_time" data-i18n="sim_sig_fix">⏱️ Fixed-Time 35s</button>
+                </div>
+              </div>
+
+              <div style="margin-bottom:8px;">
+                <div style="font-size:11px; color:var(--text-sub); margin-bottom:4px;" data-i18n="sim_routing_label">🧭 Connected Vehicle Routing Mode</div>
+                <div class="sim-seg-group sim-seg-2" id="sim-routing-mode-group">
+                  <button type="button" class="sim-seg-btn active" data-routing-mode="rl_dynamic" data-i18n="sim_route_dyn">🛰️ Dynamic Rerouting</button>
+                  <button type="button" class="sim-seg-btn" data-routing-mode="static_route" data-i18n="sim_route_stat">📍 Static Shortest Path</button>
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size:11px; color:var(--text-sub); margin-bottom:4px;" data-i18n="sim_obj_label">🎯 Reinforcement Learning Objective</div>
+                <div class="sim-seg-group" id="sim-rl-objective-group">
+                  <button type="button" class="sim-seg-btn active" data-rl-objective="max_efficiency" data-i18n="sim_obj_eff">🚀 Max Efficiency</button>
+                  <button type="button" class="sim-seg-btn" data-rl-objective="balanced" data-i18n="sim_obj_bal">⚖️ Balanced</button>
+                  <button type="button" class="sim-seg-btn" data-rl-objective="eco_platoon" data-i18n="sim_obj_eco">🌿 Eco-Platoon</button>
+                </div>
+                <div id="sim-objective-formula" class="formula-box"></div>
+              </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="step-section-card">
+              <div class="step-section-head">
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span class="step-badge step-badge-green">STEP 2</span>
+                  <span style="font-size:12.5px; color:var(--success); font-weight:700;" data-i18n="sim_step2_heading">Interactive 2x3 Grid Bottleneck &amp; Traffic Scenario</span>
+                </div>
+                <div style="display:flex; gap:5px; align-items:center;">
+                  <span id="sim-topo-cav" class="meta-chip">CAV 100%</span>
+                  <span id="sim-topo-demand" class="meta-chip">1.0x</span>
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px; flex-wrap:wrap;">
+                <span style="font-size:11px; color:var(--text-muted);" data-i18n="sim_topo_hint">👆 Click any junction nt1-nt6 below to inject a speed bottleneck (2.5 m/s)</span>
+                <div style="display:flex; gap:5px; align-items:center;">
+                  <span id="sim-topo-incident-chip" class="meta-chip" data-i18n="sim_no_incident">No Bottleneck</span>
+                  <button type="button" id="btn-clear-sim-incident" class="roi-mini-btn" style="display:none;" data-i18n="sim_clear_incident">✕ Clear</button>
+                </div>
+              </div>
+
+              <div class="sim-topo-wrap">
+                <svg id="sim-topo-svg" viewBox="0 0 460 158" style="width:100%; height:auto; display:block;" aria-label="Interactive 2x3 traffic grid topology">
+                  <defs>
+                    <marker id="sim-arrow-green" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                      <path d="M0,0 L6,3 L0,6 Z" fill="#10b981" />
+                    </marker>
+                  </defs>
+                  <line x1="20" y1="46" x2="440" y2="46" stroke="#334155" stroke-width="8" stroke-linecap="round" />
+                  <line x1="20" y1="108" x2="440" y2="108" stroke="#334155" stroke-width="8" stroke-linecap="round" />
+                  <line x1="20" y1="46" x2="440" y2="46" stroke="#475569" stroke-width="1" stroke-dasharray="6,5" />
+                  <line x1="20" y1="108" x2="440" y2="108" stroke="#475569" stroke-width="1" stroke-dasharray="6,5" />
+                  <line x1="115" y1="12" x2="115" y2="144" stroke="#334155" stroke-width="8" stroke-linecap="round" />
+                  <line x1="230" y1="12" x2="230" y2="144" stroke="#334155" stroke-width="8" stroke-linecap="round" />
+                  <line x1="345" y1="12" x2="345" y2="144" stroke="#334155" stroke-width="8" stroke-linecap="round" />
+                  <g id="sim-svg-dynamic-overlay"></g>
+                  <g font-family="monospace" font-size="9.5" fill="#cbd5e1">
+                    <g class="sim-svg-node" data-node="nt1">
+                      <circle class="sim-node-pulse" cx="115" cy="46" r="18" fill="none" stroke="transparent" stroke-width="2" />
+                      <rect class="sim-node-box" x="105" y="36" width="20" height="20" rx="4" fill="#0f172a" stroke="#10b981" stroke-width="1.6" />
+                      <circle cx="112" cy="46" r="2.5" fill="#10b981" /><circle cx="118" cy="46" r="2.5" fill="#ef4444" />
+                      <text x="129" y="34">nt1</text>
+                    </g>
+                    <g class="sim-svg-node" data-node="nt2">
+                      <circle class="sim-node-pulse" cx="230" cy="46" r="18" fill="none" stroke="transparent" stroke-width="2" />
+                      <rect class="sim-node-box" x="220" y="36" width="20" height="20" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6" />
+                      <circle cx="227" cy="46" r="2.5" fill="#ef4444" /><circle cx="233" cy="46" r="2.5" fill="#10b981" />
+                      <text x="244" y="34">nt2</text>
+                    </g>
+                    <g class="sim-svg-node" data-node="nt3">
+                      <circle class="sim-node-pulse" cx="345" cy="46" r="18" fill="none" stroke="transparent" stroke-width="2" />
+                      <rect class="sim-node-box" x="335" y="36" width="20" height="20" rx="4" fill="#0f172a" stroke="#10b981" stroke-width="1.6" />
+                      <circle cx="342" cy="46" r="2.5" fill="#10b981" /><circle cx="348" cy="46" r="2.5" fill="#ef4444" />
+                      <text x="359" y="34">nt3</text>
+                    </g>
+                    <g class="sim-svg-node" data-node="nt4">
+                      <circle class="sim-node-pulse" cx="115" cy="108" r="18" fill="none" stroke="transparent" stroke-width="2" />
+                      <rect class="sim-node-box" x="105" y="98" width="20" height="20" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6" />
+                      <circle cx="112" cy="108" r="2.5" fill="#10b981" /><circle cx="118" cy="108" r="2.5" fill="#ef4444" />
+                      <text x="129" y="130">nt4</text>
+                    </g>
+                    <g class="sim-svg-node" data-node="nt5">
+                      <circle class="sim-node-pulse" cx="230" cy="108" r="18" fill="none" stroke="transparent" stroke-width="2" />
+                      <rect class="sim-node-box" x="220" y="98" width="20" height="20" rx="4" fill="#0f172a" stroke="#10b981" stroke-width="1.6" />
+                      <circle cx="227" cy="108" r="2.5" fill="#ef4444" /><circle cx="233" cy="108" r="2.5" fill="#10b981" />
+                      <text x="244" y="130">nt5</text>
+                    </g>
+                    <g class="sim-svg-node" data-node="nt6">
+                      <circle class="sim-node-pulse" cx="345" cy="108" r="18" fill="none" stroke="transparent" stroke-width="2" />
+                      <rect class="sim-node-box" x="335" y="98" width="20" height="20" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6" />
+                      <circle cx="342" cy="108" r="2.5" fill="#10b981" /><circle cx="348" cy="108" r="2.5" fill="#ef4444" />
+                      <text x="359" y="130">nt6</text>
+                    </g>
+                  </g>
+                </svg>
+                <div style="margin-top:6px; padding-top:6px; border-top:1px solid #1e293b; font-size:10.5px; color:#cbd5e1; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+                  <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#34d399;margin-right:4px;"></span><span data-i18n="sim_legend_reroute">CAV Dynamic Detour</span></span>
+                  <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#ef4444;margin-right:4px;"></span><span data-i18n="sim_legend_incident">Speed Bottleneck</span></span>
+                  <span><span style="display:inline-block;width:7px;height:7px;border-radius:2px;background:#10b981;margin-right:4px;"></span><span data-i18n="sim_legend_node">6 RL Signal Junctions</span></span>
+                </div>
+              </div>
+
+              <div style="margin-bottom:8px; padding:6px 10px; background:var(--bg-card); border-radius:6px; border:1px solid var(--border-color);">
+                <div style="display:flex; gap:14px; font-size:11.5px; flex-wrap:wrap;">
+                  <label style="cursor:pointer; display:flex; align-items:center; gap:5px;">
+                    <input type="radio" name="sim-category" value="cav" checked /> <span data-i18n="sim_cat_cav">CAV Penetration Scenarios</span>
+                  </label>
+                  <label style="cursor:pointer; display:flex; align-items:center; gap:5px;">
+                    <input type="radio" name="sim-category" value="demand" /> <span data-i18n="sim_cat_demand">Traffic Demand Scenarios</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field" style="margin-bottom:8px;">
+                <label data-i18n="sim_profile_label">Traffic Network Flow Scenario (14 Profiles)</label>
+                <select id="sim-profile"></select>
+                <div id="sim-profile-badge" class="formula-box" style="color:var(--text-muted);"></div>
+              </div>
+
+              <div class="form-row" style="margin-bottom:8px;">
+                <div class="field">
+                  <label data-i18n="sim_episodes_label">Episodes</label>
+                  <select id="sim-episodes">
+                    <option value="1" selected>1 (120 steps)</option>
+                    <option value="2">2 (240 steps)</option>
+                    <option value="4">4 (480 steps)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label data-i18n="sim_fps_label">Render FPS</label>
+                  <select id="sim-fps">
+                    <option value="5">5 FPS</option>
+                    <option value="10" selected>10 FPS</option>
+                    <option value="15">15 FPS</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="btn-toggle-sim-advanced" style="cursor:pointer; display:flex; justify-content:space-between; align-items:center; padding:6px 10px; background:var(--bg-card); border-radius:6px; border:1px solid var(--border-color);">
+                <span style="font-size:11.5px; color:var(--text-muted);" data-i18n="sim_adv_seed_toggle">⚙️ Advanced: Random Seed</span>
+                <span id="sim-adv-toggle-icon" style="font-size:11px; color:var(--primary-text);">▼</span>
+              </div>
+              <div id="sim-advanced-panel" class="field" style="display:none; margin-top:6px; padding:8px 10px; background:var(--bg-card); border:1px solid var(--border-color); border-radius:6px;">
+                <label data-i18n="sim_adv_seed_desc">Random Seed (identical seed ensures reproducible A/B vehicle arrivals)</label>
+                <input type="number" id="sim-seed" value="1000" min="0" max="2147483647" />
+              </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="step-section-card" style="margin-bottom:4px;">
+              <div class="step-section-head">
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span class="step-badge">STEP 3</span>
+                  <span style="font-size:12.5px; font-weight:700;" data-i18n="sim_step3_heading">Run Closed-Loop Simulation &amp; A/B Evaluation</span>
+                </div>
+              </div>
+
+              <div id="sim-config-dirty-banner" class="dirty-banner"></div>
+
+              <button type="button" id="btn-run-sim" class="btn btn-primary" style="width:100%; margin-bottom:6px;" data-i18n="sim_run_btn">
+                ▶ Start RL Simulation &amp; A/B Evaluation
+              </button>
+              <button type="button" id="btn-sim-quick-contrast" class="btn btn-secondary" style="width:100%; margin-bottom:8px; font-size:11.5px;" data-i18n="sim_quick_contrast_to_fixed">
+                ⚖️ Switch to Fixed-Time + Static Baseline (Generate A/B Control)
+              </button>
+
+              <div id="sim-progress-box" style="margin-bottom:8px; display:none; padding:8px 10px; background:var(--bg-card); border:1px solid var(--primary); border-radius:6px;">
+                <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:5px; gap:6px;">
+                  <span id="sim-progress-label" style="color:var(--primary-text);">Initializing...</span>
+                  <span id="sim-progress-text" style="color:var(--success); font-weight:700;">0%</span>
+                </div>
+                <div style="height:6px; background:var(--border-color); border-radius:4px; overflow:hidden;">
+                  <div id="sim-progress-bar" style="height:100%; width:0%; background:var(--primary-solid); transition:width 0.3s ease;"></div>
+                </div>
+              </div>
+
+              <div id="btn-toggle-sim-log" style="cursor:pointer; display:flex; justify-content:space-between; align-items:center; padding:6px 10px; background:var(--bg-card); border-radius:6px; border:1px solid var(--border-color);">
+                <span style="font-size:11.5px; color:var(--text-muted);" data-i18n="sim_log_toggle">📟 Simulation Engine Execution Logs</span>
+                <span id="sim-log-toggle-icon" style="font-size:11px; color:var(--primary-text);">▼</span>
+              </div>
+              <div id="sim-terminal" class="terminal-box" style="display:none; margin-top:6px;" data-i18n="sim_log_waiting">Waiting to launch simulation...</div>
+            </div>
+          </div>
+
+          <!-- Right Evaluation Board -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title" data-i18n="sim_board_title">🎥 Closed-Loop Evaluation &amp; A/B Gain Board</span>
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span id="sim-result-meta-badge" class="meta-chip" style="color:var(--success);">H.264 Telemetry</span>
+                <select id="sim-history-select" class="compact-select" style="width:auto; max-width:240px;">
+                  <option value="">Loading runs...</option>
+                </select>
+                <button type="button" id="btn-delete-sim-run" class="roi-danger-btn" title="Delete selected run">🗑️</button>
+              </div>
+            </div>
+
+            <div id="sim-config-fingerprint" style="display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-bottom:8px; padding:6px 9px; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:6px; font-size:11px;">
+              <span style="color:var(--text-sub);" data-i18n="sim_fp_loading">Active run config fingerprint: loading...</span>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+              <div style="display:flex; gap:6px; align-items:center;">
+                <select id="select-sim-speed" class="compact-select" style="width:auto;">
+                  <option value="0.5">0.5x</option>
+                  <option value="1.0" selected>1.0x</option>
+                  <option value="1.5">1.5x</option>
+                  <option value="2.0">2.0x</option>
+                </select>
+                <button type="button" id="btn-snapshot-sim" class="roi-mini-btn" data-i18n="sim_snapshot_btn">📸 Snapshot</button>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" id="btn-download-sim-video" class="roi-mini-btn" data-i18n="sim_dl_video">📥 Video</button>
+                <button type="button" id="btn-download-sim-metrics" class="roi-mini-btn" data-i18n="sim_dl_metrics">📊 Metrics CSV</button>
+                <button type="button" id="btn-download-sim-log" class="roi-mini-btn" data-i18n="sim_dl_log">📑 Logs</button>
+              </div>
+            </div>
+
+            <div class="video-container">
+              <video id="sim-video-player" controls playsinline preload="auto" style="display:none;"></video>
+              <div id="sim-video-placeholder" class="video-placeholder" data-i18n="sim_placeholder">
+                Select a history run or configure parameters on the left and start a simulation.
+              </div>
+              <div id="sim-video-loading" class="video-loading-overlay" style="display:none;">
+                <div class="spinner"></div>
+                <div id="sim-loading-text" style="color:#38bdf8; font-size:13px; font-weight:600; margin-top:10px;" data-i18n="sim_loading_title">
+                  ⏳ Running autonomous RL micro-simulation...
+                </div>
+                <div id="sim-loading-sub" style="font-size:11px; color:#cbd5e1; margin-top:4px;" data-i18n="sim_loading_sub">
+                  Computing spatio-temporal rerouting, 6-junction timing &amp; 1280x720 telemetry
+                </div>
+              </div>
+              <div id="sim-video-toast" class="video-toast"></div>
+            </div>
+
+            <!-- Hero Summary Banner -->
+            <div id="sim-hero-banner" class="region-total-hero">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <div style="width:38px; height:38px; border-radius:10px; background:var(--success-bg); border:1px solid var(--success); display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;">
+                  🚀
+                </div>
+                <div>
+                  <div style="font-size:11.5px; color:var(--text-sub); font-weight:600;" data-i18n="sim_hero_label">Network Max Efficiency · Evacuated Throughput</div>
+                  <div style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;">
+                    <span id="sim-hero-throughput" style="font-size:26px; font-weight:800; color:var(--success); line-height:1.1;">--</span>
+                    <span style="font-size:12px; color:var(--text-main); font-weight:600;" data-i18n="sim_hero_unit">veh</span>
+                    <span id="sim-improvement-badge" class="meta-chip" style="color:var(--success);">A/B Evaluation</span>
+                  </div>
+                  <div style="font-size:10.5px; color:var(--text-sub); margin-top:2px;">
+                    <span data-i18n="sim_hero_task">Active Run:</span> <strong id="sim-current-id" style="color:var(--text-muted);">--</strong>
+                  </div>
+                </div>
+              </div>
+              <div id="sim-hero-pills" style="display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end;"></div>
+            </div>
+
+            <!-- 2x2 Core Traffic KPI Grid -->
+            <div class="kpi-grid-2x2">
+              <div class="kpi-box">
+                <div style="font-size:11px; color:var(--text-sub);" data-i18n="sim_kpi_speed">🏎️ Avg Network Speed</div>
+                <div id="sim-kpi-speed" style="font-size:19px; font-weight:700; color:var(--primary-text); margin-top:2px;">--</div>
+                <div id="sim-kpi-speed-kmh" style="font-size:10.5px; color:var(--text-sub); margin-top:2px;">-- km/h</div>
+              </div>
+              <div class="kpi-box">
+                <div style="font-size:11px; color:var(--text-sub);" data-i18n="sim_kpi_travel">⏱️ Avg Travel Time</div>
+                <div id="sim-kpi-travel" style="font-size:19px; font-weight:700; color:var(--success); margin-top:2px;">--</div>
+                <div id="sim-kpi-dist-sub" style="font-size:10.5px; color:var(--text-sub); margin-top:2px;">-- km</div>
+              </div>
+              <div id="card-sim-peak-wait" class="kpi-box clickable" title="Seek video to peak wait delay step">
+                <div style="font-size:11px; color:var(--text-sub);" data-i18n="sim_kpi_wait">🛑 Avg Queue Delay</div>
+                <div id="sim-kpi-wait" style="font-size:19px; font-weight:700; color:var(--warning); margin-top:2px;">--</div>
+                <div id="sim-kpi-wait-sub" style="font-size:10.5px; color:var(--primary-text); margin-top:2px;">Peak Step</div>
+              </div>
+              <div class="kpi-box">
+                <div style="font-size:11px; color:var(--text-sub);" data-i18n="sim_kpi_fuel">⛽ Avg Fuel / Vehicle</div>
+                <div id="sim-kpi-fuel" style="font-size:19px; font-weight:700; color:var(--purple); margin-top:2px;">--</div>
+                <div id="sim-kpi-eff-sub" style="font-size:10.5px; color:var(--text-sub); margin-top:2px;">-- m/g</div>
+              </div>
+            </div>
+
+            <!-- Quantitative A/B Comparison Card -->
+            <div id="sim-ab-compare-card" class="sim-ab-card" style="display:none;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                <span style="font-weight:700; font-size:12px; color:var(--primary-text);" data-i18n="sim_ab_title">⚖️ Quantitative A/B Intervention Gain</span>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span style="font-size:11px; color:var(--text-sub);" data-i18n="sim_ab_base_lbl">Baseline:</span>
+                  <select id="sim-compare-base-select" class="compact-select" style="width:auto; max-width:210px; padding:2px 6px;"></select>
+                </div>
+              </div>
+              <div id="sim-ab-diff-tags" style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:8px;"></div>
+              <div id="sim-ab-metrics-grid" class="sim-ab-grid"></div>
+            </div>
+
+            <!-- Live 6-Junction Matrix & Decision Stream -->
+            <div id="sim-live-decision-panel" style="margin-top:10px; padding:10px 12px; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+                <span style="font-weight:700; font-size:12px; color:var(--success);" data-i18n="sim_live_title">🧭 Video-Synced · 6-Junction Timing Matrix &amp; CAV Decision Stream</span>
+                <span id="sim-live-step-badge" class="meta-chip" style="color:var(--warning);">Ep1 · Step 0</span>
+              </div>
+              <div class="grid-2" style="margin-bottom:0; gap:10px;">
+                <div>
+                  <div style="font-size:11px; color:var(--text-sub); margin-bottom:5px;" data-i18n="sim_junc_subtitle">🚦 Live Signal Phases &amp; Queues (nt1-nt6)</div>
+                  <div id="sim-junction-matrix" style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:5px;"></div>
+                </div>
+                <div>
+                  <div style="font-size:11px; color:var(--text-sub); margin-bottom:5px; display:flex; justify-content:space-between;">
+                    <span data-i18n="sim_feed_subtitle">🛰️ CAV Autonomous Reroute Events</span>
+                    <span id="sim-live-reroute-stat" style="color:var(--success); font-weight:700;">0 reroutes</span>
+                  </div>
+                  <div id="sim-decision-feed" class="sim-feed-box" data-i18n="sim_feed_waiting">Loading autonomous decision telemetry stream...</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Embedded Charts -->
+            <div style="margin-top:10px; display:flex; flex-direction:column; gap:10px;">
+              <div style="padding:12px; background:var(--bg-surface); border-radius:8px; border:1px solid var(--border-color);">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+                  <span style="font-weight:700; font-size:12.5px; color:var(--primary-text);" data-i18n="sim_chart_comp_title">📊 Multi-Metric Performance Comparison</span>
+                  <div style="display:flex; gap:4px;">
+                    <button type="button" id="btn-sim-comp-algo" class="roi-mini-btn" data-i18n="sim_comp_algo">Algo Baselines</button>
+                    <button type="button" id="btn-sim-comp-history" class="roi-mini-btn active" data-i18n="sim_comp_hist">Run History A/B</button>
+                  </div>
+                </div>
+                <div style="display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap;" id="sim-metric-pills">
+                  <span class="sim-metric-pill active" data-metric="travel_time" data-i18n="sim_pill_travel">⏱️ Travel Time (s)</span>
+                  <span class="sim-metric-pill" data-metric="wait_time" data-i18n="sim_pill_wait">🛑 Queue Delay (s)</span>
+                  <span class="sim-metric-pill" data-metric="fuel" data-i18n="sim_pill_fuel">⛽ Fuel (g)</span>
+                  <span class="sim-metric-pill" data-metric="capacity" data-i18n="sim_pill_cap">🚀 Throughput (veh)</span>
+                </div>
+                <div style="height:170px; position:relative;">
+                  <canvas id="chart-sim-benchmark"></canvas>
+                </div>
+                <div id="sim-benchmark-detail" class="formula-box" style="display:none; color:var(--text-muted);"></div>
+              </div>
+
+              <div style="padding:12px; background:var(--bg-surface); border-radius:8px; border:1px solid var(--border-color);">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+                  <span style="font-weight:700; font-size:12.5px; color:var(--primary-text);" data-i18n="sim_chart_dyn_title">📈 121-Step Spatio-Temporal RL Dynamics</span>
+                  <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap;">
+                    <button type="button" id="btn-sim-dyn-speed" class="roi-mini-btn active" data-i18n="sim_dyn_speed">Speed &amp; Delay</button>
+                    <button type="button" id="btn-sim-dyn-platoon" class="roi-mini-btn" data-i18n="sim_dyn_platoon">Platoon &amp; Reroutes</button>
+                    <button type="button" id="btn-sim-dyn-rl" class="roi-mini-btn" data-i18n="sim_dyn_rl">RL Reward &amp; Predictability</button>
+                  </div>
+                </div>
+                <div id="sim-legacy-step-notice" class="dirty-banner" style="display:none;"></div>
+                <div style="height:175px; position:relative;">
+                  <canvas id="chart-sim-dynamics"></canvas>
+                </div>
+                <div id="sim-chart-sync-time" style="margin-top:5px; font-size:10.5px; color:var(--text-sub); text-align:right;" data-i18n="sim_dyn_hint">
+                  Click any simulation step on the curve to seek video &amp; inspect junction phases
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/js/chart.min.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "base_url": "http://127.0.0.1:18092",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "scenarios": [
+    {
+      "name": "edgetrafficsim_walkthrough",
+      "output_mp4": "docs/demos/videos/edgetrafficsim_demo.mp4",
+      "keyframe_jpg": "docs/demos/images/walkthrough_midpoint.jpg",
+      "steps": [
+        { "action": "click", "selector": "#demo-login-btn", "after_ms": 1200 },
+        { "action": "screenshot", "path": "docs/demos/images/02_overview_en_dark.png", "full_page": false },
+        { "action": "click", "selector": "a.nav-link[data-tab='simulation']", "after_ms": 1400 },
+        { "action": "click", "selector": "button[data-sim-preset='incident_rl']", "after_ms": 900 },
+        { "action": "screenshot", "path": "docs/demos/images/03_simulation_en_dark.png", "full_page": false },
+        { "action": "click", "selector": "#btn-run-sim", "after_ms": 2200 },
+        { "action": "play_video", "selector": "#sim-video-player", "start_sec": 2.0, "after_ms": 1800 },
+        { "action": "scroll", "top": 460, "after_ms": 1400 },
+        { "action": "scroll", "top": 980, "after_ms": 1400 },
+        { "action": "scroll", "top": 0, "after_ms": 800 },
+        { "action": "click", "selector": "#theme-toggle-btn", "after_ms": 1200 },
+        { "action": "screenshot", "path": "docs/demos/images/04_simulation_en_light.png", "full_page": false },
+        { "action": "click", "selector": "#lang-toggle-btn", "after_ms": 1200 },
+        { "action": "click", "selector": "#theme-toggle-btn", "after_ms": 1000 },
+        { "action": "screenshot", "path": "docs/demos/images/05_simulation_zh_dark.png", "full_page": false }
+      ]
+    }
+  ]
+}

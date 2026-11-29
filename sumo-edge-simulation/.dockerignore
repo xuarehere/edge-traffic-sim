@@ -1,0 +1,6 @@
+output/
+.env
+*.log
+__pycache__/
+*.pyc
+app/edge_deploy/logs/

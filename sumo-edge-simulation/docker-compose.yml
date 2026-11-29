@@ -1,0 +1,15 @@
+services:
+  sumo:
+    build:
+      context: .
+      args:
+        BASE_IMAGE: ${BASE_IMAGE:-docker.1ms.run/library/ubuntu:22.04}
+        APT_MIRROR: ${APT_MIRROR:-http://mirrors.ustc.edu.cn/ubuntu-ports}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}
+    image: sumo-edge-simulation:arm64-v1
+    platform: linux/arm64
+    shm_size: 2gb
+    volumes:
+      - ./output:/workspace/output
+      - ./app/edge_deploy/render_demo.py:/app/edge_deploy/render_demo.py:ro
+    command: ["demo"]

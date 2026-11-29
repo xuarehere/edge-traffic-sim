@@ -1,0 +1,22 @@
+{
+  "name": "edgetrafficsim-power",
+  "version": "1.0.0",
+  "description": "One-click read-only diagnostics, demo portal launch, and A/B policy evaluation for EdgeTrafficSim.",
+  "commands": [
+    {
+      "name": "demo-portal",
+      "description": "Launch App 1 Web Control Portal in cross-platform zero-Docker sandbox mode",
+      "command": "python -X utf8 edgetrafficsim.py web --demo --port 8000"
+    },
+    {
+      "name": "ab-matrix",
+      "description": "Run App 2 Headless A/B Policy & Sensitivity Matrix CLI",
+      "command": "python -X utf8 edgetrafficsim.py ab --profiles baseline,demand_1.2 --incident nt2 --seed 1000"
+    },
+    {
+      "name": "verify-tests",
+      "description": "Execute full unit and Property 1..6 invariant test suite",
+      "command": "python -X utf8 -m unittest discover -s tests -p \"test_*.py\" -v"
+    }
+  ]
+}

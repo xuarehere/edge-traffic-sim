@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edge-traffic-sim"
+version = "1.0.0"
+description = "Skeleton Crew dual-app Edge Control Portal & Headless A/B Benchmark suite for HeteroGNN-MARL traffic micro-simulation."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "xuarehere"}]
+keywords = ["traffic-simulation", "reinforcement-learning", "sumo", "connected-vehicles", "fastapi", "kiro", "mcp"]
+dependencies = [
+  "fastapi>=0.110.0",
+  "uvicorn>=0.27.0",
+  "pydantic>=2.0.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/xuarehere/edge-traffic-sim"
+Repository = "https://github.com/xuarehere/edge-traffic-sim"
+Issues = "https://github.com/xuarehere/edge-traffic-sim/issues"
+
+[project.scripts]
+edgetrafficsim = "edgetrafficsim:main"

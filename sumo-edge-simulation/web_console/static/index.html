@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T3 仿真 Web 控制平台</title>
+  <link rel="stylesheet" href="style.css?v=20260812-1" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">T3</span>
+      <div>
+        <h1>仿真 Web 控制平台</h1>
+        <p class="sub">HeteroGNN-MARL · SUMO 边缘节点推理渲染</p>
+      </div>
+    </div>
+    <div class="health" id="health">
+      <span class="dot" id="health-dot"></span>
+      <span id="health-text">正在连接边缘节点…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- 左侧：控制表单 -->
+    <aside class="panel control">
+      <h2>仿真控制</h2>
+      <form id="run-form">
+        <label for="episodes">评估回合数（1~4）</label>
+        <input type="number" id="episodes" min="1" max="4" step="1" value="1" required />
+        <label for="seed">seed（随机种子 0~2147483647）</label>
+        <input type="number" id="seed" min="0" max="2147483647" step="1" value="1000" required />
+        <label for="profile">评估场景（固定 checkpoint，仅推理）</label>
+        <select id="profile" required>
+          <option value="baseline">基准：需求 1.0× · CAV 100%</option>
+          <optgroup label="交通需求敏感性（CAV 100%）">
+            <option value="demand_0.2">交通需求 0.2×</option><option value="demand_0.4">交通需求 0.4×</option>
+            <option value="demand_0.6">交通需求 0.6×</option><option value="demand_0.8">交通需求 0.8×</option>
+            <option value="demand_1.0">交通需求 1.0×</option><option value="demand_1.2">交通需求 1.2×</option>
+            <option value="demand_1.4">交通需求 1.4×</option>
+          </optgroup>
+          <optgroup label="CAV 渗透率敏感性（需求 1.0×）">
+            <option value="cav_0.0">CAV 0%</option><option value="cav_0.2">CAV 20%</option>
+            <option value="cav_0.4">CAV 40%</option><option value="cav_0.6">CAV 60%</option>
+            <option value="cav_0.8">CAV 80%</option><option value="cav_1.0">CAV 100%</option>
+          </optgroup>
+        </select>
+        <p class="evaluation-note">一次只改变一个因素。它只切换已有评估路由，不训练、不更新固定的 step600 权重。</p>
+        <button type="submit" id="start-btn" class="btn primary">▶ 启动仿真</button>
+        <button type="button" id="cancel-btn" class="btn danger" disabled>■ 取消运行</button>
+      </form>
+
+      <h2>任务记录</h2>
+      <p class="history-hint">当前任务置顶；已完成任务可直接回放视频。</p>
+      <ul id="history" class="history"></ul>
+    </aside>
+
+    <!-- 中区：视频 -->
+    <section class="panel video-panel">
+      <h2>渲染视频 <span id="video-state" class="tag"></span></h2>
+      <div class="video-wrap">
+        <video id="video" controls playsinline>
+          <source id="video-src" type="video/mp4" />
+        </video>
+        <div id="video-placeholder" class="placeholder">
+          <div class="ph-icon">🎬</div>
+          <p>运行完成后自动加载 <code>edge_demo.mp4</code></p>
+        </div>
+      </div>
+
+      <div id="run-summary" class="run-summary" aria-live="polite">选择一条任务记录，或启动新的仿真。</div>
+
+      <div class="status-row">
+        <div class="status-item">
+          <span class="status-label">状态</span>
+          <span id="status" class="status-value">—</span>
+        </div>
+        <div class="status-item progress-wrap">
+          <span class="status-label">进度</span>
+          <div class="bar"><div id="progress" class="bar-fill"></div></div>
+          <span id="progress-text" class="progress-text">0%</span>
+        </div>
+      </div>
+
+      <!-- 指标卡 -->
+      <h2>本次仿真指标</h2>
+      <div id="metrics" class="metrics"></div>
+
+      <h2>最后日志 / 实时日志</h2>
+      <pre id="last-log" class="log">等待任务…</pre>
+    </section>
+  </main>
+
+  <script src="app.js?v=20260812-2"></script>
+</body>
+</html>

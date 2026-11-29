@@ -1,0 +1,26 @@
+# Python / Node caches
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Local runtime state & private overrides
+*.local.json
+.env
+.env.*
+data/
+scratch/
+sumo-edge-simulation/output/
+.codegraph/
+.kiro/permissions.yaml
+
+# Media ignores with explicit allowlist for curated demo assets
+*.mp4
+*.avi
+!sumo-edge-simulation/demo_data/*.mp4
+!docs/demos/videos/*.mp4

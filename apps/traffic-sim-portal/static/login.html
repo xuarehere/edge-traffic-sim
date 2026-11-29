@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="login_page_title">EdgeTrafficSim — Sign In</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <div class="login-toolbar">
+      <button type="button" id="login-lang-btn" class="topbar-btn">EN | 中文</button>
+      <button type="button" id="login-theme-btn" class="topbar-btn">☀️ Light</button>
+    </div>
+
+    <div class="login-header">
+      <div class="login-icon">🚦</div>
+      <div class="platform-badge">
+        <span data-i18n="login_badge">Edge Control Skeleton · 2x3 Grid Simulation</span>
+      </div>
+      <h1 class="login-title" data-i18n="login_heading">EdgeTrafficSim Control Portal</h1>
+      <p class="login-subtitle" data-i18n="login_subtitle">Platform Overview · Autonomous Signal &amp; CAV Micro-Simulation</p>
+    </div>
+
+    <div id="error-alert" class="error-msg"></div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label class="form-label" for="username" data-i18n="login_username_label">Administrator Username</label>
+        <input type="text" id="username" class="form-input" data-i18n-ph="login_username_ph" placeholder="Enter username (demo: admin)" required autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password" data-i18n="login_password_label">Password</label>
+        <input type="password" id="password" class="form-input" data-i18n-ph="login_password_ph" placeholder="Enter password (demo: admin123)" required autocomplete="current-password" />
+      </div>
+      <button type="submit" id="submit-btn" class="login-btn" data-i18n="login_submit">Sign In to Portal</button>
+    </form>
+
+    <button type="button" id="demo-login-btn" class="demo-login-btn" style="display:none;" data-i18n="login_demo_btn">
+      ⚡ One-Click Sandbox Demo Sign-In
+    </button>
+  </div>
+
+  <script>
+    let currentLang = localStorage.getItem("edgetrafficsim_lang") || "en";
+    let dict = {};
+
+    function applyTheme(theme) {
+      const btn = document.getElementById("login-theme-btn");
+      if (theme === "light" || theme === "dark") {
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem("edgetrafficsim_theme", theme);
+      }
+      const isLight = document.documentElement.getAttribute("data-theme") === "light"
+        || (!document.documentElement.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: light)").matches);
+      if (btn) {
+        btn.innerText = isLight ? (dict.theme_toggle_dark || "🌙 Dark") : (dict.theme_toggle_light || "☀️ Light");
+      }
+    }
+
+    async function loadLang(lang) {
+      currentLang = lang;
+      localStorage.setItem("edgetrafficsim_lang", lang);
+      document.documentElement.lang = lang === "zh-CN" ? "zh-CN" : "en";
+      try {
+        const res = await fetch(`/static/i18n/${lang}.json?t=${Date.now()}`);
+        if (res.ok) dict = await res.json();
+      } catch (_) {}
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.innerText = dict[k];
+      });
+      document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+        const k = el.getAttribute("data-i18n-ph");
+        if (dict[k]) el.setAttribute("placeholder", dict[k]);
+      });
+      if (dict.login_page_title) document.title = dict.login_page_title;
+      applyTheme(localStorage.getItem("edgetrafficsim_theme"));
+    }
+
+    document.getElementById("login-lang-btn").addEventListener("click", () => {
+      loadLang(currentLang === "en" ? "zh-CN" : "en");
+    });
+
+    document.getElementById("login-theme-btn").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      const isLight = cur === "light" || (!cur && window.matchMedia("(prefers-color-scheme: light)").matches);
+      applyTheme(isLight ? "dark" : "light");
+    });
+
+    (async () => {
+      const savedTheme = localStorage.getItem("edgetrafficsim_theme");
+      if (savedTheme) applyTheme(savedTheme);
+      await loadLang(currentLang);
+      try {
+        const res = await fetch("/api/meta");
+        if (res.ok) {
+          const meta = await res.json();
+          if (meta.demo_mode || meta.sim_backend === "demo_sandbox") {
+            document.getElementById("demo-login-btn").style.display = "block";
+          }
+        }
+      } catch (_) {}
+    })();
+
+    const form = document.getElementById("login-form");
+    const errorAlert = document.getElementById("error-alert");
+    const submitBtn = document.getElementById("submit-btn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorAlert.style.display = "none";
+      submitBtn.disabled = true;
+      submitBtn.innerText = dict.login_submitting || "Signing in...";
+
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+      try {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          localStorage.setItem("edgetrafficsim_user", data.username);
+          window.location.href = "/";
+        } else {
+          errorAlert.innerText = data.detail || dict.login_err_invalid || "Invalid username or password";
+          errorAlert.style.display = "block";
+        }
+      } catch (err) {
+        errorAlert.innerText = dict.login_err_net || "Network error: unable to reach portal server";
+        errorAlert.style.display = "block";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerText = dict.login_submit || "Sign In to Portal";
+      }
+    });
+
+    document.getElementById("demo-login-btn").addEventListener("click", async () => {
+      try {
+        const res = await fetch("/api/auth/demo-login", { method: "POST" });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          localStorage.setItem("edgetrafficsim_user", data.username);
+          window.location.href = "/";
+        }
+      } catch (_) {}
+    });
+  </script>
+</body>
+</html>

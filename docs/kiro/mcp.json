@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "edgetrafficsim-readonly": {
+      "command": "python",
+      "args": ["-X", "utf8", "skeleton/mcp_server.py"],
+      "env": {
+        "EDGETRAFFICSIM_DEMO": "1"
+      }
+    }
+  }
+}

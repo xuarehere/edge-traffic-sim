@@ -1,0 +1,7 @@
+{
+  "name": "bilingual-doc-parity",
+  "description": "Verify EN and zh-CN i18n JSON catalogs retain identical keys and placeholders.",
+  "trigger": "post-edit",
+  "fileMatch": ["apps/traffic-sim-portal/static/i18n/*.json", "README*.md"],
+  "command": "python -X utf8 -c \"from pathlib import Path; from skeleton.i18n import check_catalog_parity; ok, errs = check_catalog_parity(Path('apps/traffic-sim-portal/static/i18n/en.json'), Path('apps/traffic-sim-portal/static/i18n/zh-CN.json')); assert ok, errs; print('i18n parity OK')\""
+}

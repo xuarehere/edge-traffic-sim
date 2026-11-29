@@ -1,0 +1,7 @@
+{
+  "name": "test-on-core-edit",
+  "description": "Run core property & dual-app contract tests after editing skeleton/ or apps/.",
+  "trigger": "post-edit",
+  "fileMatch": ["skeleton/**/*.py", "apps/**/*.py"],
+  "command": "python -X utf8 -m unittest discover -s tests -p \"test_*.py\" -v"
+}

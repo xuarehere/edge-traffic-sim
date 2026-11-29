@@ -1,0 +1,26 @@
+name: Bug Report
+description: Report a defect in EdgeTrafficSim Portal, CLI, or Simulation Engine
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Concise summary of the issue and expected behavior.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version & OS
+      placeholder: "v1.0.0 · Ubuntu 24.04 / Windows 11 / macOS 15"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction Steps
+      placeholder: "1. Run python edgetrafficsim.py web --demo\n2. ..."
+    validations:
+      required: true

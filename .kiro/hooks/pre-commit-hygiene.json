@@ -1,0 +1,6 @@
+{
+  "name": "pre-commit-hygiene",
+  "description": "Verify zero leaked secrets, LAN IPs, or local filesystem paths before commit.",
+  "trigger": "pre-commit",
+  "command": "python -X utf8 -m unittest discover -s tests -p \"test_mcp_and_hygiene.py\" -v"
+}

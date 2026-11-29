@@ -1,0 +1,12 @@
+{
+  "profile": "demand_1.2",
+  "traffic_demand_multiplier": 1.2,
+  "cav_penetration_rate": 1.0,
+  "signal_policy": "rl_heterognn",
+  "routing_mode": "rl_dynamic",
+  "rl_objective": "max_efficiency",
+  "incident_node": "nt2",
+  "episodes": 1,
+  "seed": 1000,
+  "fps": 10
+}
