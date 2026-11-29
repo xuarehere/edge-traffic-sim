@@ -24,3 +24,10 @@ Issues = "https://github.com/xuarehere/edge-traffic-sim/issues"
 
 [project.scripts]
 edgetrafficsim = "edgetrafficsim:main"
+
+[tool.setuptools]
+py-modules = ["edgetrafficsim"]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["skeleton*", "apps*"]
