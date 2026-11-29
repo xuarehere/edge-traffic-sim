@@ -3,11 +3,15 @@
 > **Anti-Overlap Note**: Target Track is **`Skeleton Crew`** (4th unoccupied track on `31667-kiroween-2026`). Never edit `#1305550` (`net-proxy-tool`, Frankenstein), `#1325351` (`Kiro-Claude-Bridge`, Costume Contest), or `#1325497` (`DockerCraft`, Resurrection).
 
 - **Project Name**: `EdgeTrafficSim`
+- **Devpost Submission ID**: `#1325633-edgetrafficsim` (**Submitted**)
+- **Public Devpost Page**: `https://devpost.com/software/edgetrafficsim`
 - **Elevator Pitch (Tagline)**: `Reusable Edge Control Portal Skeleton powering a Traffic Micro-Simulation Studio and Headless A/B Benchmark CLI.`
 - **Category / Track**: `Skeleton Crew`
 - **Submitter Type**: `Individual`
 - **Registered for Kiroween 2025?**: `No`
 - **Repository URL**: `https://github.com/xuarehere/edge-traffic-sim`
+- **Release URL**: `https://github.com/xuarehere/edge-traffic-sim/releases/tag/v1.0.0`
+- **Video Demo Link**: `https://youtu.be/uNW45hF_vso`
 - **Built With Tags**: `python`, `fastapi`, `reinforcement-learning`, `sumo`, `connected-vehicles`, `kiro`, `mcp`, `playwright`, `chartjs`, `vanilla-javascript`
 
 ## About the Project (Markdown)
